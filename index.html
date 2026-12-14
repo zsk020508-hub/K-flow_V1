@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FLOW STATE</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">F</div><div><div class="brand-name">FLOW STATE</div><div class="brand-sub">AUDIOVISUAL PERFORMANCE INSTRUMENT / V1.0</div></div></div>
+      <div class="transport"><button id="startBtn" class="primary">START ENGINE</button><button id="stopBtn" class="quiet">STOP</button><div class="tempo-readout"><span id="bpmValue">82</span><small>BPM</small></div></div>
+      <div class="connection"><span id="midiDot" class="dot"></span><span id="midiStatus">MIDI OFFLINE</span><select id="midiPorts"><option value="">Select MIDI input</option></select><button id="refreshMidi" class="small">↻</button><button id="connectMidi" class="small primary">CONNECT</button></div>
+    </header>
+
+    <main>
+      <section class="hero-grid">
+        <div class="visual-panel panel">
+          <div class="panel-head"><div><span class="eyebrow">01 / VISUAL ENGINE</span><h2>LIVE FIELD</h2></div><div class="live-tag"><i></i> REALTIME</div></div>
+          <canvas id="visual" width="1200" height="620"></canvas>
+          <div class="visual-footer"><span id="visualMode">FLUID / ORGANIC FIELD</span><span>FORM <b id="formRead">22</b> · MOTION <b id="motionRead">30</b> · DENSITY <b id="visualDensityRead">24</b></span></div>
+        </div>
+        <aside class="state-panel panel">
+          <span class="eyebrow">02 / MUSICAL STATE</span><h2>DEVELOPMENT</h2>
+          <div class="state-track"><div class="state-fill" id="stateFill"></div><div class="state-markers"><span>LYRIC</span><span>ATMOS</span><span>GROOVE</span><span>ELECTRO</span><span>EXPERIMENT</span></div></div>
+          <div class="state-name" id="stateName">LYRIC / OPEN SPACE</div>
+          <p class="state-description" id="stateDescription">A soft, spacious starting point. Harmonic layers breathe before the pulse becomes explicit.</p>
+          <div class="metric-grid"><div><small>ENERGY</small><strong id="energyRead">18%</strong></div><div><small>GROOVE</small><strong id="grooveRead">12%</strong></div><div><small>DENSITY</small><strong id="densityRead">16%</strong></div><div><small>STYLE</small><strong id="styleRead">08%</strong></div></div>
+          <div class="state-note">STATE ENGINE <b>MACRO MORPH / ACTIVE</b></div>
+        </aside>
+      </section>
+
+      <section class="control-panel panel">
+        <div class="panel-head control-head"><div><span class="eyebrow">03 / HARDWARE PERFORMANCE LAYER</span><h2>SMC-MIXER CONTROL MAP</h2></div><div class="hardware-label">M-VAVE SMC-MIXER <span>8 FADERS + 8 ENCODERS</span></div></div>
+        <div class="knob-row"><div class="row-label"><span>ENCODERS</span><small>TOP ROW / SOUND + VISUAL FX</small></div><div class="control-grid" id="knobGrid"></div></div>
+        <div class="fader-row"><div class="row-label"><span>FADERS</span><small>BOTTOM ROW / MUSIC DEVELOPMENT</small></div><div class="control-grid" id="faderGrid"></div></div>
+        <div class="mapping-hint"><span class="keycap">MIDI LEARN</span> Click LEARN beside a parameter, then move the corresponding physical control. CC and 14-bit Pitch Bend are supported.</div>
+      </section>
+
+      <section class="bottom-grid">
+        <div class="panel module-panel"><div class="panel-head"><div><span class="eyebrow">04 / SOUND ENGINE</span><h2>GENERATIVE LAYERS</h2></div><span class="engine-state" id="engineState">ENGINE STANDBY</span></div><div class="layers">
+          <div class="layer"><span class="layer-index">01</span><div><b>ATMOS</b><small>PAD / HARMONIC BED</small></div><div class="meter"><i id="meterAtmos"></i></div><span class="layer-state">ACTIVE</span></div>
+          <div class="layer"><span class="layer-index">02</span><div><b>SYNTH</b><small>FM / ARP TEXTURE</small></div><div class="meter"><i id="meterSynth"></i></div><span class="layer-state">ACTIVE</span></div>
+          <div class="layer"><span class="layer-index">03</span><div><b>BASS</b><small>SUB / BASS PULSE</small></div><div class="meter"><i id="meterBass"></i></div><span class="layer-state">ACTIVE</span></div>
+          <div class="layer"><span class="layer-index">04</span><div><b>RHYTHM</b><small>KICK / SNARE / HAT</small></div><div class="meter"><i id="meterRhythm"></i></div><span class="layer-state">ACTIVE</span></div>
+        </div></div>
+        <div class="panel monitor-panel"><div class="panel-head"><div><span class="eyebrow">05 / MIDI MONITOR</span><h2>INPUT ACTIVITY</h2></div><span class="midi-last" id="midiLast">WAITING FOR INPUT</span></div><div class="monitor-line"><span>LAST MESSAGE</span><b id="midiRaw">—</b></div><div class="monitor-line"><span>MESSAGE TYPE</span><b id="midiType">—</b></div><div class="monitor-line"><span>CHANNEL / NUMBER</span><b id="midiAddress">—</b></div><div class="monitor-line"><span>LEARN TARGET</span><b id="learnTarget">NONE</b></div><div class="midi-log" id="midiLog"><div class="midi-log-title">DIAGNOSTIC LOG</div></div><div class="monitor-foot">Tip: use USB-C for the first connection and confirm the controller is in a user/custom MIDI mode.</div></div>
+      </section>
+    </main>
+    <footer><span>FLOW STATE V1.0 / PROTOTYPE</span><span>DESIGNED FOR LIVE AUDIOVISUAL MORPHING</span><span>MACOS DESKTOP BUILD</span></footer>
+  </div>
+  <script src="renderer.js"></script>
+</body></html>

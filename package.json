@@ -1,0 +1,27 @@
+{
+  "name": "flow-state-av",
+  "version": "0.1.0",
+  "description": "FLOW STATE audiovisual performance instrument - V1 prototype",
+  "main": "main.js",
+  "author": "FLOW STATE",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "rebuild": "electron-rebuild -f -w @julusian/midi",
+    "dist:mac": "electron-builder --mac dmg zip"
+  },
+  "dependencies": {
+    "@julusian/midi": "^3.0.1"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "@electron/rebuild": "^3.7.1"
+  },
+  "build": {
+    "appId": "studio.flowstate.av",
+    "productName": "FLOW STATE",
+    "mac": { "category": "public.app-category.music", "target": ["dmg", "zip"] },
+    "files": ["main.js", "preload.js", "index.html", "styles.css", "renderer.js", "README.md", "package.json", "node_modules/@julusian/midi/**/*"]
+  }
+}
